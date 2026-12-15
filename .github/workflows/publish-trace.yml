@@ -1,0 +1,71 @@
+name: publish-trace
+
+# Releases the Python trace SDK, trace/python, to PyPI as "looptrace". A tag trace/v<version> does
+# it, and must name the version of the package.
+#
+# The Go SDK needs no workflow: a tag trace/go/v<version> is the release, and the Go proxy reads it.
+# The TypeScript SDK (trace/javascript) is private until its npm name is settled.
+#
+# No token is stored. PyPI trusts this workflow file by OIDC: trusted publisher for
+# getloopscale/loop-sdks, workflow "publish-trace.yml", environment "pypi".
+on:
+  push:
+    tags: ["trace/v*"]
+
+permissions: {}
+
+# A release must never be cancelled halfway.
+concurrency:
+  group: publish-trace
+  cancel-in-progress: false
+
+jobs:
+  pypi-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: trace/python
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Refuse a tag that does not name the package version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")"
+          if [ "trace/v${version}" != "${TAG}" ]; then
+            echo "::error::tag ${TAG} does not match pyproject.toml version ${version}"
+            exit 1
+          fi
+      - run: python -m pip install build "pytest>=7"
+      - run: python -m pytest -q
+      - run: python -m build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: pypi-dist
+          path: trace/python/dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  pypi-publish:
+    needs: pypi-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: pypi
+    permissions:
+      id-token: write # trusted publishing
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: pypi-dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: dist/

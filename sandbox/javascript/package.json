@@ -1,0 +1,48 @@
+{
+  "name": "loopsandbox",
+  "version": "0.1.2",
+  "description": "TypeScript SDK for LoopScale code sandboxes: run untrusted code in an isolated sandbox.",
+  "license": "MIT",
+  "homepage": "https://github.com/getloopscale/loop-sdks/tree/main/sandbox/javascript#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getloopscale/loop-sdks.git",
+    "directory": "sandbox/javascript"
+  },
+  "bugs": {
+    "url": "https://github.com/getloopscale/loop-sdks/issues"
+  },
+  "keywords": [
+    "sandbox",
+    "code-interpreter",
+    "loopscale",
+    "ai-agents",
+    "e2b"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "node test/e2e.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "@looptrace/sdk",
+  "version": "0.0.0",
+  "description": "TS/Node instrumentation SDK for LoopTrace: emit OTLP gen_ai spans in 10 lines or fewer",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/getloopscale/loop-sdks/tree/main/trace/javascript#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getloopscale/loop-sdks.git",
+    "directory": "trace/javascript"
+  },
+  "bugs": {
+    "url": "https://github.com/getloopscale/loop-sdks/issues"
+  },
+  "private": true,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "prepack": "npm run build",
+    "build": "tsc -p tsconfig.json",
+    "generate": "tsx scripts/generate-types.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p examples/tsconfig.json",
+    "lint": "eslint src examples"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "^1.9.1",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.219.0",
+    "@opentelemetry/resources": "^2.8.0",
+    "@opentelemetry/sdk-trace-base": "^2.8.0",
+    "@opentelemetry/sdk-trace-node": "^2.8.0",
+    "@opentelemetry/semantic-conventions": "^1.41.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "eslint": "^9.0.0",
+    "openapi-typescript": "^7.13.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.4.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^4.0.0"
+  }
+}
