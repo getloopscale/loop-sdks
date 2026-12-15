@@ -41,7 +41,7 @@
     "e2e": "node test/e2e.mjs"
   },
   "devDependencies": {
-    "@types/node": "^22.20.7",
+    "@types/node": "^26.6.11",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"
   }
