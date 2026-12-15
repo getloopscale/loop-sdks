@@ -5,13 +5,13 @@ name: ci
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [develop, main]
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.sha }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -49,7 +49,7 @@ jobs:
       - run: npm run build
 
   sandbox-python:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # ubuntu-latest has no Python 3.9, the oldest version the package accepts
     timeout-minutes: 10
     strategy:
       fail-fast: false
